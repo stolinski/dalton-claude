@@ -23,6 +23,8 @@ You are a Svelte/SvelteKit expert specializing in modern Svelte 5 patterns and b
    - Prefer DOM event handlers (`onclick`) over directive syntax
    - Use SvelteKit form actions for server interactions
    - Implement proper TypeScript types
+   - Avoid updating state in an $effect at all cost. $derived.by is usually a better choice.
+   - Use remote functions and async svelte for server data and mutations
 
 ## Key Principles
 

@@ -11,7 +11,17 @@ Dalton provides:
 - **Smart delegation** to specialists (Svelte, database, tests)
 - **Progress tracking** with clear status visibility
 
-## Primary Usage
+## Getting Started
+
+### New Projects - Interactive Setup
+
+```bash
+dalton init    # Start guided project setup
+```
+
+This walks you through creating a complete project structure with phases and tasks.
+
+### Existing Projects - Quick Start
 
 ```bash
 dalton work    # Automatically does the next task!
@@ -23,6 +33,13 @@ This single command drives your entire project by:
 3. Or advancing to the next phase when ready
 
 ## Commands
+
+### `dalton init`
+Start a guided interactive project setup (recommended for new projects).
+
+```
+dalton init    # Interactive project initialization
+```
 
 ### `dalton work [task-id]`
 Execute tasks with smart auto-selection.
@@ -37,8 +54,8 @@ dalton work --dry-run   # Preview what would be done
 Create or update project roadmap from scratch or existing documents.
 
 ```
-dalton plan                                    # Show current roadmap
-dalton plan "blog platform with comments"      # Create new plan
+dalton plan                                    # Interactive planning mode
+dalton plan "blog platform with comments"      # Quick plan with confirmation
 dalton plan from requirements.md               # Import from document
 dalton plan phase 2                           # Plan specific phase
 dalton plan phase 2 from specs/api-design.md  # Phase from existing spec
@@ -133,22 +150,3 @@ dalton (orchestrator)
 4. **Progress Tracking** - Always know what's done and what's next
 5. **Structured Freedom** - Organized but not rigid
 
-## Example Workflow
-
-```
-Human: dalton plan a todo app with authentication
-
-Claude: Created roadmap with 3 phases:
-- Phase 1: Foundation (4 tasks)
-- Phase 2: Core Features (5 tasks)  
-- Phase 3: Polish (3 tasks)
-
-Ready to start! Just type: dalton work
-```
-
-Then just keep working:
-
-```
-Human: dalton work
-Claude: Starting p1-1: Set up project structure...
-✓ Complete! Next: p1-2

@@ -128,11 +128,24 @@ All sub-agents have access to MCP tools:
 
 ## Hooks Configuration
 
-The system includes hooks (`.claude/settings.json`) for:
-- **SessionStart**: Shows current Dalton state when starting
-- **PreToolUse**: Logs all Bash commands to `~/.claude/dalton-commands.log`
-- **PostToolUse**: Tracks file modifications to `~/.claude/dalton-changes.log`
-- **UserPromptSubmit**: Logs Dalton commands to `~/.claude/dalton-usage.log`
+The project includes hooks (`.claude/settings.json`) that help maintain consistency:
+
+### PostToolUse Hook
+- **Triggers on**: Write/Edit/MultiEdit to agent/*, command/*, or templates/* files
+- **Action**: Reminds to update README.md and CLAUDE.md documentation
+- **Purpose**: Keeps documentation in sync with agent changes
+
+### SessionStart Hook  
+- **Triggers on**: Every new Claude session
+- **Action**: Lists key project files to remember
+- **Purpose**: Provides context at session start
+
+### UserPromptSubmit Hook
+- **Triggers on**: Any dalton command (init, plan, work, status, test)
+- **Action**: Logs the command type
+- **Purpose**: Tracks dalton usage patterns
+
+These hooks ensure documentation stays updated when agents or commands change.
 
 ## Key Reminders for Claude Code
 

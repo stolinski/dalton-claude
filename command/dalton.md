@@ -8,6 +8,11 @@ This command provides a natural interface for structured development tasks. It o
 
 ## Usage Examples
 
+**Initialize new project:**
+```
+dalton init              # Start guided project setup (recommended for new projects!)
+```
+
 **Work on tasks:**
 ```
 dalton work              # Do next task automatically!
@@ -17,10 +22,10 @@ dalton work on auth     # Work on task matching keywords
 
 **Project planning:**
 ```
-dalton plan                                         # Show current roadmap
-dalton plan a blog platform with comments          # Create new plan
+dalton plan                                         # Interactive planning mode
+dalton plan a blog platform with comments          # Quick plan with confirmation
 dalton plan from design-doc.md                     # Plan from existing doc
-dalton plan phase 2                                # Plan specific phase
+dalton plan phase 2                                # Plan/refine specific phase
 dalton plan phase 2 from specs/phase2-outline.md   # Phase from document
 ```
 
