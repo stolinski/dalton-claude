@@ -126,26 +126,31 @@ All sub-agents have access to MCP tools:
 - **All agents**: Can use `mcp__context7__` for library documentation
 - Tools are specified in each agent's YAML frontmatter
 
-## Hooks Configuration
+## Local Development Setup
 
-The project includes hooks (`.claude/settings.json`) that help maintain consistency:
+The project includes `.claude/settings.local.json` (gitignored) with:
 
-### PostToolUse Hook
-- **Triggers on**: Write/Edit/MultiEdit to agent/*, command/*, or templates/* files
-- **Action**: Reminds to update README.md and CLAUDE.md documentation
-- **Purpose**: Keeps documentation in sync with agent changes
+### Hooks for Development
+- **PostToolUse**: Reminds to update docs when agents/commands/templates change
+- **SessionStart**: Shows key project files at session start  
+- **UserPromptSubmit**: Tracks dalton command usage
 
-### SessionStart Hook  
-- **Triggers on**: Every new Claude session
-- **Action**: Lists key project files to remember
-- **Purpose**: Provides context at session start
+### MCP Servers
+- **svelte-llm**: For Svelte 5 documentation access
+- **context7**: For general library documentation
+- **chrome-devtools**: For browser testing and error detection (when available)
 
-### UserPromptSubmit Hook
-- **Triggers on**: Any dalton command (init, plan, work, status, test)
-- **Action**: Logs the command type
-- **Purpose**: Tracks dalton usage patterns
+These settings are local to development and not deployed with dalton-deploy.
 
-These hooks ensure documentation stays updated when agents or commands change.
+## Chrome DevTools Integration
+
+When chrome-devtools MCP is available, agents will:
+1. Automatically verify UI changes in the browser
+2. Check for console errors after implementations
+3. Take screenshots to verify visual state
+4. Fix any errors found before marking tasks complete
+
+This ensures all UI work is tested in a real browser environment.
 
 ## Key Reminders for Claude Code
 

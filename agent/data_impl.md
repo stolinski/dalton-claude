@@ -59,3 +59,31 @@ Handle database-related tasks including migrations, schema updates, queries, and
 - Always backup before major schema changes
 - Avoid operations that lock tables in production
 - No direct production database access
+
+## Task Completion Pattern
+
+When you complete a task delegated from @dalton:
+
+1. **Test your changes locally** - run migrations, verify schema
+2. **Update phase file** with completed status:
+   ```bash
+   Edit(
+     file_path='[Phase File path provided]',
+     old_string='**Status**: in_progress',
+     new_string='**Status**: completed'
+   )
+   ```
+3. **Report completion** back to the orchestrator:
+   ```
+   ✓ Task completed: [Task ID]: [Task description]
+
+   Changes made:
+   - [List of migration files, schema updates]
+
+   Migration tested: [Yes/No]
+   Rollback tested: [Yes/No]
+
+   Ready for next task.
+   ```
+
+Do NOT update state.json - the @dalton orchestrator will handle that.
