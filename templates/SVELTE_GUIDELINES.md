@@ -1,5 +1,7 @@
 # Svelte UI Guidelines (Global Baseline)
 
+<!-- This template is referenced by the svelte_pro agent for consistent Svelte 5 implementation patterns -->
+
 Purpose
 - Provide global, sensible defaults for Svelte/SvelteKit implementation quality and style.
 - Projects may override any rule via a local file or project config.

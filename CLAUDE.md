@@ -95,9 +95,29 @@ When using Dalton:
 
 ## Templates
 
-- `ROADMAP_TEMPLATE.md` - For consistent long-term planning
-- `PHASE_TEMPLATE.md` - For structured phase breakdowns
-- `SVELTE_GUIDELINES.md` - For Svelte best practices
+Dalton uses structured templates to ensure consistency across all planning files:
+
+- `ROADMAP_TEMPLATE.md` - Project vision with phases, deliverables, and success metrics
+- `PHASE_TEMPLATE.md` - Task breakdown with types, effort estimates, and dependencies  
+- `SVELTE_GUIDELINES.md` - Modern Svelte 5 patterns for UI implementation
+
+### Template Usage
+
+The dalton agent MUST use these templates when creating new files:
+- `dalton plan` → Uses ROADMAP_TEMPLATE.md for roadmap structure
+- Phase generation → Uses PHASE_TEMPLATE.md for consistent task format
+- UI tasks → Reference SVELTE_GUIDELINES.md for best practices
+
+### Task Structure (from PHASE_TEMPLATE.md)
+```markdown
+### p1-1: Task description
+**Type**: feature|UI|database|test|infrastructure
+**Status**: pending|in_progress|completed
+**Acceptance Criteria**:
+- [ ] Specific measurable outcome
+**Estimated Effort**: small|medium|large
+**Dependencies**: p1-0 (if any)
+```
 
 ## MCP Tool Access
 
@@ -121,5 +141,72 @@ The system includes hooks (`.claude/settings.json`) for:
 3. **Don't reorganize files** - Keep them where they are
 4. **Write working code** - Agents should use Read, Write, Edit, Bash, etc.
 5. **Sub-agents need YAML frontmatter** - name, description, tools (optional)
+
+## CRITICAL: Claude Code Agent Best Practices
+
+### What Makes a Good Agent
+
+1. **NOT Documentation** - Agents are instructions for Claude to execute, not descriptions of what could be done
+2. **Concrete Actions** - Use actual Claude Code tools: Read(), Write(), Edit(), Bash(), etc.
+3. **Show Real Commands** - Include actual bash commands, file paths, grep patterns
+4. **Message Passing** - Use NEXT_ACTION directives for agent coordination, not centralized control
+
+### Bad Agent Example (DON'T DO THIS):
+```
+1. Check if directory exists
+2. Create necessary files  
+3. Update the configuration
+4. Run tests
+```
+
+### Good Agent Example (DO THIS):
+```bash
+# Check and create directory
+if [ ! -d ".dalton" ]; then
+  mkdir -p .dalton/phases
+fi
+
+# Read current state
+state=$(cat .dalton/state.json)
+
+# Find pending tasks
+grep -n "Status.*pending" .dalton/phases/*.md | head -1
+```
+
+### Orchestration Patterns
+
+**Use NEXT_ACTION for delegation:**
+```
+### NEXT_ACTION ###
+Use the @svelte_pro subagent to implement this UI task:
+Task: Create user dashboard component
+Acceptance Criteria: 
+- Responsive design
+- Loading states
+Phase File: .dalton/phases/phase_1.md
+```
+
+**Key Principles:**
+- Emergent orchestration through message passing
+- Each agent completes its work and tells Claude what's next
+- Full context passed between agents
+- Self-healing and state recovery built in
+
+### Research Before Implementation
+
+When creating agents:
+1. Use WebSearch to find Claude Code agent examples
+2. Look for patterns like NEXT_ACTION, message passing
+3. Study how production agents handle state
+4. Avoid pseudo-code or TypeScript examples - agents aren't code files
+
+### Detail-First Approach
+
+Before making changes:
+1. Check what files currently exist
+2. Understand the current implementation
+3. Research best practices if unsure
+4. Ask clarifying questions rather than assume
+5. Clean up any files you create that become unnecessary
 
 The system is designed to be simple, structured, and self-healing - perfect for Claude Code's capabilities.

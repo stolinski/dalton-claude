@@ -74,6 +74,33 @@ Dalton maintains a simple, self-healing structure:
 
 Tasks progress through: `pending` → `in_progress` → `completed`
 
+## Templates
+
+Dalton uses structured templates to ensure consistency:
+
+### Roadmap Template (`/templates/ROADMAP_TEMPLATE.md`)
+- **Vision & Goals**: Overall project objectives
+- **Technical Overview**: Architecture decisions
+- **Phases**: 3-5 major milestones with deliverables
+- **Success Metrics**: How to measure completion
+
+### Phase Template (`/templates/PHASE_TEMPLATE.md`)
+```markdown
+# Phase N: Title
+**Status**: planning|active|completed
+**Progress**: X/Y tasks completed
+
+### pN-1: Task description
+**Type**: feature|UI|database|test|infrastructure  
+**Status**: pending|in_progress|completed
+**Acceptance Criteria**:
+- [ ] Specific measurable outcome
+**Estimated Effort**: small|medium|large
+```
+
+### Svelte Guidelines (`/templates/SVELTE_GUIDELINES.md`)
+Modern Svelte 5 patterns and best practices for UI tasks
+
 ## Architecture
 
 ```
