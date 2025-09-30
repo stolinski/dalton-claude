@@ -1,0 +1,22 @@
+{
+  "name": "dalton-installer",
+  "version": "1.0.0",
+  "description": "Install Dalton agents, commands, and hooks for Claude Code",
+  "scripts": {
+    "build": "bun build ./install-dalton.ts --compile --outfile dalton-deploy",
+    "dev": "bun run install-dalton.ts",
+    "install:global": "bun run build && sudo mv dalton-deploy /usr/local/bin/"
+  },
+  "keywords": [
+    "claude-code",
+    "dalton",
+    "project-management",
+    "cli"
+  ],
+  "author": "Dalton Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/dalton-claude.git"
+  }
+}

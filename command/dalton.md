@@ -1,0 +1,62 @@
+# dalton
+
+Streamlined project management command for Claude Code.
+
+## Description
+
+This command provides a natural interface for structured development tasks. It orchestrates work through the @dalton agent and specialized sub-agents.
+
+## Usage Examples
+
+**Work on tasks:**
+```
+dalton work              # Do next task automatically!
+dalton work p1-3        # Work on specific task
+dalton work on auth     # Work on task matching keywords
+```
+
+**Project planning:**
+```
+dalton plan                                         # Show current roadmap
+dalton plan a blog platform with comments          # Create new plan
+dalton plan from design-doc.md                     # Plan from existing doc
+dalton plan phase 2                                # Plan specific phase
+dalton plan phase 2 from specs/phase2-outline.md   # Phase from document
+```
+
+**Check progress:**
+```
+dalton status
+dalton status phase 1
+```
+
+**Run tests:**
+```
+dalton test
+dalton test auth components
+```
+
+## How It Works
+
+The command parses natural language requests and delegates to @dalton agent, which:
+
+1. **Maintains task state** using .dalton/ structure with state.json
+2. **Routes to specialists** like @svelte_pro when needed  
+3. **Executes implementations** using Claude Code's native tools
+4. **Runs tests** to verify changes
+5. **Reports progress** in clear, conversational language
+
+## Key Improvements for Claude Code
+
+- **Natural language** instead of JSON arguments
+- **Direct tool usage** (Read, Edit, Bash) instead of complex file operations
+- **Smart routing** only when specialized knowledge needed
+- **Minimal markers** - just enough for tracking
+- **Conversational output** instead of rigid formats
+
+## Delegates To
+
+- `@dalton` - Main orchestrator
+- `@svelte_pro` - Svelte/SvelteKit specialist (when needed)
+- `@data_impl` - Database operations (when needed)
+- `@test_impl` - Test writing (when needed)
