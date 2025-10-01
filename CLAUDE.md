@@ -22,12 +22,16 @@ This file helps Claude Code understand and work effectively with the Dalton repo
 ### Core Components
 
 - **Commands** (`/command/dalton.md`): Single unified command interface
-- **Agents** (`/agent/`): 1 orchestrator + 3 specialists
+- **Agents** (`/agent/`): 1 orchestrator + specialists
   - `dalton.md` - Main orchestrator with auto-task selection
-  - `svelte_pro.md` - Svelte/SvelteKit specialist with MCP
-  - `data_impl.md` - Database operations
-  - `test_impl.md` - Test writing
-- **Planning Structure**: Simple `.dalton/` directory in target projects
+  - **Implementers** (`*_pro.md`): Execute and build features
+    - `svelte_pro.md` - Svelte/SvelteKit UI implementation
+  - **Infrastructure** (`*_impl.md`): Deploy, configure, operations
+    - `data_impl.md` - Database migrations and operations
+    - `test_impl.md` - Test writing
+  - **Researchers** (`*_researcher.md`): Analyze and document
+    - `architecture_researcher.md` - Architecture analysis and design
+- **Planning Structure**: `.dalton/` directory in target projects
 
 ### Key Concepts
 
@@ -60,22 +64,41 @@ Dalton creates and maintains:
 ```
 .dalton/
 ├── roadmap.md      # Long-term vision
-├── phases/         
+├── phases/
 │   ├── phase_1.md  # Tasks with status and acceptance criteria
-│   └── phase_2.md  
+│   └── phase_2.md
+├── research/       # Research outputs from researcher agents
+│   ├── p1-3-api-design.md
+│   └── p2-5-auth-approach.md
 └── state.json      # Progress tracking
 ```
 
 ## Task Flow
 
+### Simple Tasks
 1. User types `dalton work`
 2. System checks for in-progress tasks
 3. Or selects next pending task by priority
-4. Gathers context (up to 40 files)
+4. Gathers context (25-35 files)
 5. Routes to specialist if needed (Svelte, DB, tests)
 6. Implements and tests
 7. Updates task status and state.json
 8. Shows what's next
+
+### Complex Tasks (Research-Then-Implement)
+1. User types `dalton work`
+2. System detects complex task needing research
+3. **Phase A: Research**
+   - Routes to researcher agent (e.g., @architecture_researcher)
+   - Researcher analyzes codebase and best practices
+   - Saves findings to `.dalton/research/[task-id]-[topic].md`
+   - Delegates to implementer with NEXT_ACTION
+4. **Phase B: Implementation**
+   - Implementer reads research document
+   - Follows recommended approach
+   - Implements, tests, and completes task
+   - Updates task status and state.json
+5. Shows what's next
 
 ## Important Features
 
@@ -152,6 +175,33 @@ When chrome-devtools MCP is available, agents will:
 
 This ensures all UI work is tested in a real browser environment.
 
+## Agent Extensibility
+
+Dalton uses dynamic agent discovery - add new agents without modifying core code:
+
+### Agent Types
+
+- `*_pro.md` - **Implementers** (execute and build)
+- `*_impl.md` - **Infrastructure** (deploy, configure, operate)
+- `*_researcher.md` - **Researchers** (analyze, evaluate, document)
+
+### Adding New Agents
+
+1. Create `agent/[domain]_[type].md` (e.g., `auth_pro.md`, `security_researcher.md`)
+2. Add YAML frontmatter with action-oriented description
+3. Include concrete examples and tool usage
+4. Test with matching task keywords
+
+See `docs/ADDING_AGENTS.md` for complete guide.
+
+### Research Workflow
+
+Complex tasks can use two-phase workflow:
+1. Researcher analyzes → saves to `.dalton/research/`
+2. Implementer reads research → executes solution
+
+Benefits: Separation of analysis/execution, documented decisions, reusable knowledge.
+
 ## Key Reminders for Claude Code
 
 1. **Agents must be executable** - They DO things, not describe things
@@ -159,6 +209,7 @@ This ensures all UI work is tested in a real browser environment.
 3. **Don't reorganize files** - Keep them where they are
 4. **Write working code** - Agents should use Read, Write, Edit, Bash, etc.
 5. **Sub-agents need YAML frontmatter** - name, description, tools (optional)
+6. **Agent roles are distinct** - Researchers document, implementers execute
 
 ## CRITICAL: Claude Code Agent Best Practices
 

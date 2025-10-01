@@ -18,6 +18,7 @@
 **Priority**: {{TASK_1_PRIORITY}}
 **Type**: {{TASK_1_TYPE}}
 **Estimated Effort**: {{TASK_1_EFFORT}}
+**Preferred Agent**: {{TASK_1_AGENT}}
 
 **Description**: {{TASK_1_DESCRIPTION}}
 
@@ -33,6 +34,7 @@
 **Priority**: {{TASK_2_PRIORITY}}
 **Type**: {{TASK_2_TYPE}}
 **Estimated Effort**: {{TASK_2_EFFORT}}
+**Preferred Agent**: {{TASK_2_AGENT}}
 
 **Description**: {{TASK_2_DESCRIPTION}}
 
@@ -47,6 +49,7 @@
 **Priority**: {{TASK_3_PRIORITY}}
 **Type**: {{TASK_3_TYPE}}
 **Estimated Effort**: {{TASK_3_EFFORT}}
+**Preferred Agent**: {{TASK_3_AGENT}}
 
 **Description**: {{TASK_3_DESCRIPTION}}
 
