@@ -24,8 +24,10 @@ This file helps Claude Code understand and work effectively with the Dalton repo
 - **Commands** (`/command/dalton.md`): Single unified command interface
 - **Agents** (`/agent/`): 1 orchestrator + specialists
   - `dalton.md` - Main orchestrator with auto-task selection
+  - `validator.md` - Format validation and auto-repair (runs before every task)
   - **Implementers** (`*_pro.md`): Execute and build features
     - `svelte_pro.md` - Svelte/SvelteKit UI implementation
+    - `css_pro.md` - Modern CSS styling and design systems
   - **Infrastructure** (`*_impl.md`): Deploy, configure, operations
     - `data_impl.md` - Database migrations and operations
     - `test_impl.md` - Test writing
@@ -38,7 +40,37 @@ This file helps Claude Code understand and work effectively with the Dalton repo
 1. **Phases**: High-level project stages derived from roadmap
 2. **Tasks**: Each phase contains tasks with IDs (p1-1, p1-2, etc.)
 3. **Auto-progression**: `dalton work` automatically selects next task
-4. **Self-healing**: System repairs issues when files are edited manually
+4. **Format Enforcement**: @validator automatically validates and repairs files before every task
+   - Strict adherence to ROADMAP_TEMPLATE.md and PHASE_TEMPLATE.md
+   - Auto-repair preserves content while fixing structure
+   - Manual repair via `dalton repair` command
+
+### Hybrid Architecture: Pure Dalton + Optional LangGraph
+
+**Dalton supports two orchestration modes:**
+
+1. **Pure Dalton (Default)** - Simple message passing with NEXT_ACTION
+   - Zero dependencies beyond Claude Code
+   - Emergent coordination through messages
+   - File-based state (`.dalton/state.json`)
+   - Perfect for 90% of use cases
+
+2. **LangGraph Mode (Optional)** - Explicit graph-based orchestration
+   - Install: `cd langgraph && bun install`
+   - Use: `dalton work --graph`
+   - Benefits: Parallel execution, visualization, type safety
+   - For: Complex workflows, multiple research angles
+
+**When to use each:**
+- **Pure Dalton:** Most tasks, simple workflows, learning
+- **LangGraph:** Parallel research, complex branching, visualization needed
+
+**Key files:**
+- `docs/LANGGRAPH_INTEGRATION.md` - Architecture and design decisions
+- `docs/LANGGRAPH_USAGE.md` - Practical usage guide
+- `langgraph/` - Optional orchestration layer (not required)
+
+**No breaking changes:** Pure Dalton remains the default forever
 
 ## Primary Command
 
@@ -49,14 +81,17 @@ dalton work    # Automatically does the next task!
 ```
 
 This single command:
+- Validates format before starting (auto-repairs if needed)
 - Resumes any in-progress work
 - Or picks the next highest-priority pending task
 - Or advances to the next phase when ready
 
 Other commands:
 - `dalton plan [description]` - Create/update roadmap and phases
+- `dalton plan phase N` - Create detailed phase file from roadmap
 - `dalton status` - Show current progress
 - `dalton test` - Run relevant tests
+- `dalton repair` - Validate and repair all .dalton files manually
 
 ## Project Structure
 
@@ -121,8 +156,9 @@ When using Dalton:
 Dalton uses structured templates to ensure consistency across all planning files:
 
 - `ROADMAP_TEMPLATE.md` - Project vision with phases, deliverables, and success metrics
-- `PHASE_TEMPLATE.md` - Task breakdown with types, effort estimates, and dependencies  
+- `PHASE_TEMPLATE.md` - Task breakdown with types, effort estimates, and dependencies
 - `SVELTE_GUIDELINES.md` - Modern Svelte 5 patterns for UI implementation
+- `CSS_GUIDELINES.md` - Modern CSS best practices and design systems
 
 ### Template Usage
 
@@ -130,6 +166,7 @@ The dalton agent MUST use these templates when creating new files:
 - `dalton plan` → Uses ROADMAP_TEMPLATE.md for roadmap structure
 - Phase generation → Uses PHASE_TEMPLATE.md for consistent task format
 - UI tasks → Reference SVELTE_GUIDELINES.md for best practices
+- CSS tasks → Reference CSS_GUIDELINES.md for styling best practices
 
 ### Task Structure (from PHASE_TEMPLATE.md)
 ```markdown
@@ -145,7 +182,7 @@ The dalton agent MUST use these templates when creating new files:
 ## MCP Tool Access
 
 All sub-agents have access to MCP tools:
-- **svelte-pro**: Uses `mcp__svelte-llm__` for Svelte 5 documentation
+- **svelte-pro**: Uses `mcp__svelte__` for Svelte 5 documentation
 - **All agents**: Can use `mcp__context7__` for library documentation
 - Tools are specified in each agent's YAML frontmatter
 
@@ -159,7 +196,7 @@ The project includes `.claude/settings.local.json` (gitignored) with:
 - **UserPromptSubmit**: Tracks dalton command usage
 
 ### MCP Servers
-- **svelte-llm**: For Svelte 5 documentation access
+- **svelte**: For Svelte 5 documentation access
 - **context7**: For general library documentation
 - **chrome-devtools**: For browser testing and error detection (when available)
 
@@ -194,11 +231,15 @@ Dalton uses dynamic agent discovery - add new agents without modifying core code
 
 See `docs/ADDING_AGENTS.md` for complete guide.
 
-### Research Workflow
+### Research Workflow (Use Sparingly)
 
-Complex tasks can use two-phase workflow:
+**Only for truly complex tasks** - most tasks should skip research and implement directly.
+
+When research IS needed (rare):
 1. Researcher analyzes → saves to `.dalton/research/`
 2. Implementer reads research → executes solution
+
+**Rule of thumb:** Research for "How should we architect this?" Direct implementation for "Build this thing."
 
 Benefits: Separation of analysis/execution, documented decisions, reusable knowledge.
 

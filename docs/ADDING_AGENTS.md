@@ -29,9 +29,11 @@ Dalton uses a **dynamic agent discovery** system that automatically routes tasks
   - Role: Research codebase, analyze patterns, evaluate approaches
   - Output: Research documents in `.dalton/research/`, then delegate to implementer
 
-## Research-Then-Implement Workflow
+## Research-Then-Implement Workflow (Use Sparingly)
 
-For complex tasks, use the two-phase workflow:
+**NOTE: Most tasks should skip research and implement directly.** Only use this for genuinely complex architectural decisions.
+
+For truly complex tasks, use the two-phase workflow:
 
 ```
 ┌─────────────────────────────────────────────────────────┐

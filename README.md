@@ -8,7 +8,7 @@ Dalton provides:
 
 - **Automatic next-task selection** - Just say `dalton work` to keep progressing
 - **Long-term roadmaps** that flow into detailed phases
-- **Self-healing structure** - Hand-edit files and the system adapts
+- **Strict format enforcement** - Automatic validation and repair maintains template compliance
 - **Smart delegation** to specialists (Svelte, database, tests)
 - **Progress tracking** with clear status visibility
 
@@ -30,9 +30,10 @@ dalton work    # Automatically does the next task!
 
 This single command drives your entire project by:
 
-1. Resuming any in-progress work
-2. Or selecting the next highest-priority task
-3. Or advancing to the next phase when ready
+1. Validating format (auto-repairs if needed)
+2. Resuming any in-progress work
+3. Or selecting the next highest-priority task
+4. Or advancing to the next phase when ready
 
 ## Commands
 
@@ -62,9 +63,14 @@ Create or update project roadmap from scratch or existing documents.
 dalton plan                                    # Interactive planning mode
 dalton plan "blog platform with comments"      # Quick plan with confirmation
 dalton plan from requirements.md               # Import from document
-dalton plan phase 2                           # Plan specific phase
+dalton plan phase 2                           # Create phase_2.md from roadmap
 dalton plan phase 2 from specs/api-design.md  # Phase from existing spec
 ```
+
+**How phase planning works:**
+1. `dalton plan` creates the roadmap with high-level phases
+2. `dalton plan phase 2` reads the roadmap and creates detailed `.dalton/phases/phase_2.md` with all tasks
+3. Each phase file breaks deliverables into specific tasks with IDs, acceptance criteria, and dependencies
 
 ### `dalton status`
 
@@ -84,6 +90,20 @@ dalton test             # Test recent changes
 dalton test auth        # Test specific area
 ```
 
+### `dalton repair`
+
+Validate and repair all .dalton files to ensure strict template compliance.
+
+```
+dalton repair           # Validate and auto-fix format issues
+```
+
+This command:
+- Checks all roadmap and phase files against templates
+- Reports format drift (missing sections, wrong headings, invalid values)
+- Automatically repairs issues while preserving your content
+- Creates backups before making changes
+
 ## Project Structure
 
 Dalton maintains a simple, self-healing structure:
@@ -94,6 +114,7 @@ Dalton maintains a simple, self-healing structure:
 ├── phases/         # Detailed task breakdowns
 │   ├── phase_1.md  # Tasks with IDs (p1-1, p1-2) and status
 │   └── phase_2.md  # Each task has acceptance criteria
+├── research/       # (Optional) Research docs for complex tasks only
 └── state.json      # Tracks completion and current task
 ```
 
@@ -137,6 +158,7 @@ Modern Svelte 5 patterns and best practices for UI tasks
 ```
 dalton (orchestrator)
 ├── Planning (.dalton/ structure)
+├── Format Validation (@validator - automatic before each task)
 ├── Task Management (phase files + state.json)
 ├── Context Gathering (Grep/Glob - up to 40 files)
 ├── Implementation
@@ -152,6 +174,7 @@ dalton (orchestrator)
 ## Agents
 
 - **dalton.md** - Main orchestrator that handles task execution
+- **validator.md** - Format validation and auto-repair (runs before every task)
 - **svelte_pro.md** - Svelte 5 specialist with MCP integration
 - **data_impl.md** - Database and schema operations
 - **test_impl.md** - Test writing specialist
@@ -159,7 +182,10 @@ dalton (orchestrator)
 ## Key Features
 
 1. **Automatic Task Flow** - Just keep typing `dalton work`
-2. **Self-Healing** - Fixes issues when files are edited manually
+2. **Format Enforcement** - Strict template compliance with automatic repair
+   - Validates before every task
+   - Preserves content while fixing structure
+   - Manual repair via `dalton repair` command
 3. **Smart Delegation** - Automatically uses the right specialist
 4. **Progress Tracking** - Always know what's done and what's next
 5. **Structured Freedom** - Organized but not rigid

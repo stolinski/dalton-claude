@@ -25,7 +25,7 @@ dalton work on auth     # Work on task matching keywords
 dalton plan                                         # Interactive planning mode
 dalton plan a blog platform with comments          # Quick plan with confirmation
 dalton plan from design-doc.md                     # Plan from existing doc
-dalton plan phase 2                                # Plan/refine specific phase
+dalton plan phase 2                                # Create detailed phase file from roadmap
 dalton plan phase 2 from specs/phase2-outline.md   # Phase from document
 ```
 
@@ -41,15 +41,21 @@ dalton test
 dalton test auth components
 ```
 
+**Validate and repair format:**
+```
+dalton repair              # Validate all .dalton files and auto-fix format issues
+```
+
 ## How It Works
 
 The command parses natural language requests and delegates to @dalton agent, which:
 
 1. **Maintains task state** using .dalton/ structure with state.json
-2. **Routes to specialists** like @svelte_pro when needed  
-3. **Executes implementations** using Claude Code's native tools
-4. **Runs tests** to verify changes
-5. **Reports progress** in clear, conversational language
+2. **Validates format** automatically before work (via @validator)
+3. **Routes to specialists** like @svelte_pro when needed
+4. **Executes implementations** using Claude Code's native tools
+5. **Runs tests** to verify changes
+6. **Reports progress** in clear, conversational language
 
 ## Key Improvements for Claude Code
 
@@ -62,6 +68,7 @@ The command parses natural language requests and delegates to @dalton agent, whi
 ## Delegates To
 
 - `@dalton` - Main orchestrator
+- `@validator` - Format validation and repair (automatic)
 - `@svelte_pro` - Svelte/SvelteKit specialist (when needed)
 - `@data_impl` - Database operations (when needed)
 - `@test_impl` - Test writing (when needed)

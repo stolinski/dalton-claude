@@ -31,49 +31,72 @@ Examples:
   dalton-deploy --skip       # Deploy only missing files, skip existing ones
 `;
 
-const FILES_TO_INSTALL = [
-  // Agents
-  {
-    source: "agent/svelte_pro.md",
-    dest: "agents/svelte_pro.md",
-    type: "agent",
-  },
-  {
-    source: "agent/data_impl.md",
-    dest: "agents/data_impl.md",
-    type: "agent",
-  },
-  {
-    source: "agent/test_impl.md",
-    dest: "agents/test_impl.md",
-    type: "agent",
-  },
-  // Commands
-  {
-    source: "command/dalton.md",
-    dest: "commands/dalton.md",
-    type: "command",
-  },
-  // Templates (project only)
-  {
-    source: "templates/ROADMAP_TEMPLATE.md",
-    dest: "templates/ROADMAP_TEMPLATE.md",
-    type: "template",
-    projectOnly: true,
-  },
-  {
-    source: "templates/PHASE_TEMPLATE.md",
-    dest: "templates/PHASE_TEMPLATE.md",
-    type: "template",
-    projectOnly: true,
-  },
-  {
-    source: "templates/SVELTE_GUIDELINES.md",
-    dest: "templates/SVELTE_GUIDELINES.md",
-    type: "template",
-    projectOnly: true,
-  },
-];
+interface FileToInstall {
+  source: string;
+  dest: string;
+  type: string;
+  projectOnly?: boolean;
+}
+
+async function discoverFilesToInstall(): Promise<FileToInstall[]> {
+  const files: FileToInstall[] = [];
+
+  // Discover agents
+  const agentDir = path.join(DALTON_SOURCE_DIR, "agent");
+  if (await fileExists(agentDir)) {
+    const agentFiles = await fs.readdir(agentDir);
+    for (const file of agentFiles) {
+      if (file.endsWith(".md")) {
+        files.push({
+          source: `agent/${file}`,
+          dest: `agents/${file}`,
+          type: "agent",
+        });
+      }
+    }
+  }
+
+  // Discover commands
+  const commandDir = path.join(DALTON_SOURCE_DIR, "command");
+  if (await fileExists(commandDir)) {
+    const commandFiles = await fs.readdir(commandDir);
+    for (const file of commandFiles) {
+      if (file.endsWith(".md")) {
+        files.push({
+          source: `command/${file}`,
+          dest: `commands/${file}`,
+          type: "command",
+        });
+      }
+    }
+  }
+
+  // Discover templates (project only)
+  const templateDir = path.join(DALTON_SOURCE_DIR, "templates");
+  if (await fileExists(templateDir)) {
+    const templateFiles = await fs.readdir(templateDir);
+    for (const file of templateFiles) {
+      if (file.endsWith(".md")) {
+        files.push({
+          source: `templates/${file}`,
+          dest: `templates/${file}`,
+          type: "template",
+        });
+      }
+    }
+  }
+
+  // Sort files: agents first, then commands, then templates
+  // Within each type, sort alphabetically
+  files.sort((a, b) => {
+    const typeOrder: Record<string, number> = { agent: 0, command: 1, template: 2 };
+    const typeCompare = (typeOrder[a.type] || 99) - (typeOrder[b.type] || 99);
+    if (typeCompare !== 0) return typeCompare;
+    return a.source.localeCompare(b.source);
+  });
+
+  return files;
+}
 
 async function parseOptions(): Promise<InstallOptions> {
   const { values } = parseArgs({
@@ -148,14 +171,28 @@ async function main() {
       console.warn("⚠️  Warning: Not in a git repository. Consider running from project root.\n");
     }
 
+    // Discover files to install
+    const filesToInstall = await discoverFilesToInstall();
+
+    const agentCount = filesToInstall.filter(f => f.type === 'agent').length;
+    const commandCount = filesToInstall.filter(f => f.type === 'command').length;
+    const templateCount = filesToInstall.filter(f => f.type === 'template').length;
+
+    console.log(`Found ${filesToInstall.length} files to deploy:`);
+    console.log(`  - ${agentCount} agents`);
+    console.log(`  - ${commandCount} commands`);
+    console.log(`  - ${templateCount} templates\n`);
+
     // Install files
     let installedCount = 0;
     let skippedCount = 0;
+    let currentType = '';
 
-    for (const file of FILES_TO_INSTALL) {
-      // Skip project-only files when installing globally
-      if (options.global && file.projectOnly) {
-        continue;
+    for (const file of filesToInstall) {
+      // Print section header when type changes
+      if (file.type !== currentType) {
+        currentType = file.type;
+        console.log(`\n${file.type.charAt(0).toUpperCase() + file.type.slice(1)}s:`);
       }
 
       const destPath = path.join(baseDir, file.dest);

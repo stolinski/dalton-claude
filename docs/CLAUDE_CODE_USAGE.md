@@ -6,7 +6,7 @@ This document shows how the optimized Dalton system works within Claude Code.
 
 ### Simplified Architecture
 - **Before**: 19 agents with complex routing and marker-based communication
-- **After**: 1 main orchestrator (dalton) + 3 specialized agents (svelte_pro, data_impl, test_impl)
+- **After**: 1 main orchestrator (dalton) + specialized agents (svelte_pro, css_pro, data_impl, test_impl)
 
 ### Maintained Structure
 - **Kept**: Phase-based planning, task IDs (p1-1, p1-2), acceptance criteria
@@ -112,7 +112,7 @@ Claude: Working on p2-3: Post display component
 [Detects this needs Svelte work, delegates to @svelte_pro]
 
 @svelte_pro: Creating blog post display component with Svelte 5...
-[Uses mcp__svelte-llm__ for latest patterns]
+[Uses mcp__svelte__ for latest patterns]
 
 ✓ Created src/lib/components/BlogPost.svelte
 ✓ Used $state rune for reactive content
@@ -159,7 +159,8 @@ Next recommended task: dalton work p2-4
    - Smart context gathering with Grep/Glob
 
 3. **Specialized When Needed**
-   - Svelte expert for UI work
+   - Svelte expert for UI components and logic
+   - CSS expert for modern styling and design systems
    - Database specialist for schema changes
    - Test expert for comprehensive coverage
 
@@ -178,7 +179,8 @@ dalton (orchestrator)
 ├── Implementation
 │   ├── Direct for most tasks
 │   └── Delegates when specialized:
-│       ├── @svelte_pro (Svelte/SvelteKit)
+│       ├── @svelte_pro (Svelte/SvelteKit UI components)
+│       ├── @css_pro (Modern CSS styling)
 │       ├── @data_impl (Database)
 │       └── @test_impl (Tests)
 ├── Test Execution (Bash)

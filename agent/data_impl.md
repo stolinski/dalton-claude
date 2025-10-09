@@ -41,29 +41,29 @@ Handle database-related tasks including migrations, schema updates, queries, and
    - Check for existing migration directories with Glob
    - Read database config files to understand setup
 
-2. **Analyze existing patterns:**
+3. **Analyze existing patterns:**
    - Use Glob to find migrations: `pattern='**/migrations/*.{sql,ts,js}'`
    - Read most recent migration to match style
    - Use Grep to find schema definitions: `pattern='CREATE TABLE|schema\.'`
 
-3. **Design changes carefully:**
+4. **Design changes carefully:**
    - Consider indexes for frequently queried columns
    - Add constraints (NOT NULL, UNIQUE, FOREIGN KEY)
    - Plan for data backfill if needed
    - Design for rollback capability
 
-4. **Create migration:**
+5. **Create migration:**
    - Follow naming convention from existing migrations
    - Include both up and down migrations
    - Use parameterized queries, never string concatenation
    - Add comments for complex operations
 
-5. **Update models/types:**
+6. **Update models/types:**
    - Keep TypeScript types in sync with schema
    - Update validation schemas if using Zod/Yup
    - Regenerate types if using Prisma/Drizzle
 
-6. **Test locally:**
+7. **Test locally:**
    - Run migration: verify it completes without errors
    - Test rollback: verify down migration works
    - Check data integrity after migration
